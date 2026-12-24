@@ -7,22 +7,6 @@ on:
         description: "Direct link to a decrypted Spotify IPA"
         required: true
         type: string
-      pixie:
-        description: "Build in Pixie, the download manager (see docs/pixie.md)"
-        default: false
-        type: boolean
-      clover:
-        description: "Build in Clover, shader effects for the player and lyrics (see docs/clover.md)"
-        default: false
-        type: boolean
-      eevee_icons:
-        description: "Add EeveeSpotify's app icons (see docs/eevee-icons.md)"
-        default: false
-        type: boolean
-      safari_links:
-        description: "Open Spotify links from Safari in the app; uses one more App ID (see docs/safari-links.md)"
-        default: false
-        type: boolean
       upload_method:
         description: "Where to put the result"
         default: artifacts
@@ -78,12 +62,6 @@ jobs:
         if: inputs.clover
         run: rustup target add aarch64-apple-ios
 
-      - env:
-          PIXIE: ${{ inputs.pixie && '1' || '0' }}
-          CLOVER: ${{ inputs.clover && '1' || '0' }}
-          EEVEE_ICONS: ${{ inputs.eevee_icons && '1' || '0' }}
-          SAFARI_LINKS: ${{ inputs.safari_links && '1' || '0' }}
-        run: make release PIXIE="$PIXIE" CLOVER="$CLOVER" EEVEE_ICONS="$EEVEE_ICONS" SAFARI_LINKS="$SAFARI_LINKS"
 
       - uses: actions/upload-artifact@v5
         if: inputs.upload_method != 'filebin'
